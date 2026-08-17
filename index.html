@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For Nivetha ✨ | Dedicated With Love</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#FFF5F7',
+                            100: '#FCE7F0',
+                            200: '#FBCFE8',
+                            300: '#F472B6',
+                            400: '#E879F9',
+                            500: '#DB2777',
+                            600: '#BE123C',
+                        },
+                        rosegold: {
+                            light: '#FDF2F8',
+                            DEFAULT: '#E11D48',
+                            dark: '#9D174D',
+                        }
+                    },
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        dancing: ['Dancing Script', 'cursive'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'shimmer': 'shimmer 2.5s infinite',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(3deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(219, 39, 119, 0.4)' },
+                            '50%': { boxShadow: '0 0 30px rgba(219, 39, 119, 0.8), 0 0 45px rgba(244, 114, 182, 0.6)' },
+                        },
+                        shimmer: {
+                            '100%': { transform: 'translateX(100%)' },
+                        },
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F472B6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DB2777;
+        }
+
+        /* Ambient Heart Particles */
+        #heart-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(244, 114, 182, 0.35);
+            font-size: 1.5rem;
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(219, 39, 119, 0.22), inset 0 1px 2px rgba(255, 255, 255, 1);
+            border-color: rgba(244, 114, 182, 0.6);
+        }
+
+        /* 3D Flip Card */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Runaway Button Smooth Movement */
+        #no-btn {
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+            touch-action: none;
+            z-index: 40;
+        }
+
+        /* Custom Text Gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #BE123C 0%, #DB2777 50%, #E879F9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Toast Notifications */
+        .toast-popup {
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, fadeOut 0.4s ease 2.5s forwards;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        /* Pulsing Envelope Seal */
+        .heart-seal {
+            animation: pulseBeat 1.5s infinite ease-in-out;
+        }
+        @keyframes pulseBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blush-50 via-blush-100 to-pink-100 text-slate-800 font-jakarta min-h-screen relative overflow-x-hidden selection:bg-blush-200 selection:text-blush-600">
+
+    <!-- Floating Background Heart Particles Container -->
+    <div id="heart-particles"></div>
+
+    <!-- Floating Audio Control Button -->
+    <button id="audio-toggle" onclick="toggleAudio()" class="fixed top-5 right-5 z-50 glass-card px-4 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-semibold text-blush-600 hover:text-blush-700 shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 border border-white/80">
+        <i id="audio-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+        <span id="audio-text" class="hidden sm:inline">Music Off</span>
+    </button>
+
+    <!-- Interactive Lightbox Modal for Photo Memories -->
+    <div id="image-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4 transition-opacity duration-300" onclick="closeImageModal()">
+        <div class="glass-card bg-white/95 rounded-3xl max-w-xl w-full p-6 relative overflow-hidden shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="modal-content" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-blush-600 hover:bg-blush-100 flex items-center justify-center transition-colors shadow-md">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="rounded-2xl overflow-hidden mb-4 max-h-[70vh] shadow-lg flex items-center justify-center bg-black/5">
+                <img id="modal-img" src="" alt="Memory" class="w-full h-full object-contain max-h-[60vh] rounded-2xl">
+            </div>
+            <h3 id="modal-title" class="font-playfair text-2xl font-bold text-slate-800 mb-2"></h3>
+            <p id="modal-desc" class="text-slate-600 text-base leading-relaxed"></p>
+            <div class="mt-4 flex justify-end">
+                <span class="font-dancing text-blush-500 text-xl font-bold">Forever & Always 💕</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 1: TEASER / LANDING CARD (INITIAL SCREEN) -->
+    <!-- ========================================== -->
+    <section id="teaser-screen" class="min-h-screen flex items-center justify-center p-4 relative z-10 transition-all duration-700">
+        <div class="glass-card max-w-lg w-full p-8 md:p-12 rounded-3xl text-center relative overflow-hidden shadow-2xl border border-white/80 animate-float-slow">
+            
+            <!-- Decorative Subtle Background Glow -->
+            <div class="absolute -top-24 -left-24 w-48 h-48 bg-blush-300/30 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-pink-400/20 rounded-full blur-3xl"></div>
+
+            <!-- Real Avatar / Envelope Icon -->
+            <div class="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
+                <div class="absolute inset-0 bg-blush-300/60 rounded-full blur-lg animate-pulse"></div>
+                <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-blush-400 via-rose-400 to-pink-300 shadow-xl relative border-2 border-white overflow-hidden">
+                    <img src="./images/kavin_nivi_closeup.jpg" alt="Kavin & Nivetha" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="absolute -bottom-1 -right-1 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md border border-blush-200 heart-seal">
+                    <i class="fa-solid fa-heart text-blush-500 text-lg"></i>
+                </div>
+            </div>
+
+            <span class="inline-block px-4 py-1.5 rounded-full bg-blush-100 text-blush-600 font-medium text-xs tracking-wider uppercase mb-3 shadow-sm border border-blush-200">
+                ✨ A Private Message ✨
+            </span>
+
+            <h1 class="font-playfair text-3xl md:text-4xl font-bold text-slate-800 mb-4 leading-tight">
+                A Special Message Just for <span class="text-gradient">Nivetha</span> ✨
+            </h1>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-8 font-light">
+                Kavin created this quiet space with all his heart, just to share a few precious memories and a question meant only for you.
+            </p>
+
+            <button onclick="revealMainContent()" class="w-full py-4 px-8 rounded-full bg-gradient-to-r from-blush-500 via-rose-500 to-pink-500 text-white font-semibold text-lg shadow-lg hover:shadow-blush-400/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 animate-pulse-glow group cursor-pointer">
+                <span>Open My Heart 💌</span>
+                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 2: MAIN EXPERIENCE CONTAINER (HIDDEN INITIALLY) -->
+    <!-- ========================================== -->
+    <main id="main-experience" class="hidden opacity-0 transition-opacity duration-1000 max-w-5xl mx-auto px-4 py-8 relative z-10 pb-28">
+
+        <!-- HEADER SECTION -->
+        <header class="text-center py-10 md:py-16 relative">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/70 backdrop-blur-md text-blush-600 font-semibold text-sm shadow-md border border-white/80 mb-4">
+                <i class="fa-solid fa-heart text-blush-500 animate-bounce-subtle"></i> Dedicated To Dearest Nivetha
+            </span>
+            
+            <h1 class="font-playfair text-4xl md:text-6xl font-bold text-slate-800 mb-4 tracking-tight leading-tight">
+                Every Second With You, <br>
+                <span class="text-gradient">Is Pure Magic</span> 💕
+            </h1>
+            
+            <p class="text-slate-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light mb-8">
+                From the moment you smiled, you brought warmth, laughter, and endless light into my life. Here are just a few memories we share together...
+            </p>
+
+            <!-- Interactive Love Timer Pill -->
+            <div class="inline-flex items-center gap-4 glass-card px-6 py-3 rounded-full text-slate-700 font-medium text-sm md:text-base shadow-sm">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blush-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-blush-500"></span>
+                </span>
+                <span>Treasuring every single moment with you...</span>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- MEMORY / PHOTO GALLERY SECTION (REAL PHOTOS) -->
+        <!-- ========================================== -->
+        <section id="memory-section" class="my-12">
+            <div class="text-center mb-10">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-slate-800 mb-2">Our Precious Memories 📸</h2>
+                <p class="text-slate-600 text-sm md:text-base">Tap on any memory card to view our photo story</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Nivi Heart Bench -->
+                <div class="glass-card glass-card-hover rounded-3xl p-4 cursor-pointer group" onclick="openImageModal('./images/nivi_heart.jpg', 'My Heart Belongs To You 💖', 'Nivetha sitting inside the heart sculpture surrounded by greenery. From the moment I saw your sweet smile, you became the queen of my heart.')">
+                    <div class="relative rounded-2xl overflow-hidden h-64 mb-4 bg-blush-100 shadow-inner">
+                        <img src="./images/nivi_heart.jpg" alt="Nivetha Heart Bench" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                            <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-xs"></i> Click to enlarge
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-blush-500 uppercase tracking-wider block mb-1">Memory #1</span>
+                    <h3 class="font-playfair text-lg font-bold text-slate-800 group-hover:text-blush-600 transition-colors mb-1">Queen of My Heart</h3>
+                    <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed">Sitting inside the heart structure, bringing beauty to everything around you...</p>
+                </div>
+
+                <!-- Card 2: Kavin & Nivi Railing -->
+                <div class="glass-card glass-card-hover rounded-3xl p-4 cursor-pointer group" onclick="openImageModal('./images/kavin_nivi_railing.jpg', 'In Your Arms Forever 🌿', 'Standing side-by-side holding you close. Every single second spent with you feels extraordinarily peaceful and happy.')">
+                    <div class="relative rounded-2xl overflow-hidden h-64 mb-4 bg-blush-100 shadow-inner">
+                        <img src="./images/kavin_nivi_railing.jpg" alt="Kavin & Nivetha Together" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                            <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-xs"></i> Click to enlarge
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-blush-500 uppercase tracking-wider block mb-1">Memory #2</span>
+                    <h3 class="font-playfair text-lg font-bold text-slate-800 group-hover:text-blush-600 transition-colors mb-1">Side by Side</h3>
+                    <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed">Holding you close under the green trees, feeling complete...</p>
+                </div>
+
+                <!-- Card 3: Tuesday Selfie -->
+                <div class="glass-card glass-card-hover rounded-3xl p-4 cursor-pointer group" onclick="openImageModal('./images/kavin_nivi_selfie.jpg', 'Sweet Tuesdays & Everyday 💕', 'Your cute smile, soft chuckles, and the warmth you bring to every single day we spend together.')">
+                    <div class="relative rounded-2xl overflow-hidden h-64 mb-4 bg-blush-100 shadow-inner">
+                        <img src="./images/kavin_nivi_selfie.jpg" alt="Tuesday Selfie" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                            <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-xs"></i> Click to enlarge
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-blush-500 uppercase tracking-wider block mb-1">Memory #3</span>
+                    <h3 class="font-playfair text-lg font-bold text-slate-800 group-hover:text-blush-600 transition-colors mb-1">Everyday Magic</h3>
+                    <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed">Cute giggles, bright smiles, and beautiful simple moments together...</p>
+                </div>
+
+                <!-- Card 4: Romantic Leaning Photo -->
+                <div class="glass-card glass-card-hover rounded-3xl p-4 cursor-pointer group" onclick="openImageModal('./images/kavin_nivi_romantic.jpg', 'Looking Into Our Future ✨', 'Standing together by the trees, dreaming of a million beautiful tomorrows with you, my love.')">
+                    <div class="relative rounded-2xl overflow-hidden h-64 mb-4 bg-blush-100 shadow-inner">
+                        <img src="./images/kavin_nivi_romantic.jpg" alt="Romantic Couple Photo" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                            <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-xs"></i> Click to enlarge
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-blush-500 uppercase tracking-wider block mb-1">Memory #4</span>
+                    <h3 class="font-playfair text-lg font-bold text-slate-800 group-hover:text-blush-600 transition-colors mb-1">Our Quiet World</h3>
+                    <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed">Looking forward to a lifetime of love and adventure together...</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- "REASONS I LOVE YOU" CAROUSEL / GRID -->
+        <!-- ========================================== -->
+        <section id="reasons-section" class="my-16">
+            <div class="text-center mb-10">
+                <span class="px-4 py-1.5 rounded-full bg-blush-100 text-blush-600 font-semibold text-xs uppercase tracking-wider">
+                    Hover / Tap to Reveal
+                </span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-slate-800 mt-2 mb-2">
+                    Reasons Why You're My Everything 💖
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base max-w-xl mx-auto">
+                    There are a million reasons, but here are four sweet qualities that make you so uniquely wonderful, Nivetha.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Flip Reason 1 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white/80">
+                            <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                                ✨
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-slate-800 mb-2">Your Radiant Smile</h3>
+                            <p class="text-xs text-slate-500 font-medium">Tap to flip & read note <i class="fa-solid fa-rotate-right ml-1"></i></p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-blush-500 to-pink-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-white/40">
+                            <i class="fa-solid fa-quote-left text-2xl text-white/50 mb-2"></i>
+                            <p class="text-sm font-light leading-relaxed mb-3">
+                                Your smile literally lights up my world. The moment you smile, every worry melts away into pure peace.
+                            </p>
+                            <span class="font-dancing text-lg font-bold text-blush-100">~ Always shining ~</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Reason 2 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white/80">
+                            <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                                🌸
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-slate-800 mb-2">Your Kind Soul</h3>
+                            <p class="text-xs text-slate-500 font-medium">Tap to flip & read note <i class="fa-solid fa-rotate-right ml-1"></i></p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-500 to-blush-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-white/40">
+                            <i class="fa-solid fa-quote-left text-2xl text-white/50 mb-2"></i>
+                            <p class="text-sm font-light leading-relaxed mb-3">
+                                Your gentle kindness and how genuinely you care for everyone around you inspires me every single day.
+                            </p>
+                            <span class="font-dancing text-lg font-bold text-blush-100">~ Pure heart ~</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Reason 3 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white/80">
+                            <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                                🎵
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-slate-800 mb-2">Your Cute Laugh</h3>
+                            <p class="text-xs text-slate-500 font-medium">Tap to flip & read note <i class="fa-solid fa-rotate-right ml-1"></i></p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-pink-500 to-rose-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-white/40">
+                            <i class="fa-solid fa-quote-left text-2xl text-white/50 mb-2"></i>
+                            <p class="text-sm font-light leading-relaxed mb-3">
+                                Your laugh is my absolute favorite melody in the world. I would do anything just to hear you chuckle.
+                            </p>
+                            <span class="font-dancing text-lg font-bold text-blush-100">~ Favorite sound ~</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Reason 4 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white/80">
+                            <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                                🌟
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-slate-800 mb-2">How You Understand</h3>
+                            <p class="text-xs text-slate-500 font-medium">Tap to flip & read note <i class="fa-solid fa-rotate-right ml-1"></i></p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-purple-500 to-blush-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-white/40">
+                            <i class="fa-solid fa-quote-left text-2xl text-white/50 mb-2"></i>
+                            <p class="text-sm font-light leading-relaxed mb-3">
+                                With you, I can be 100% my true self. You understand my thoughts even before I speak them aloud.
+                            </p>
+                            <span class="font-dancing text-lg font-bold text-blush-100">~ Soul connection ~</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Random Love Note Button Generator -->
+            <div class="text-center mt-8">
+                <button onclick="showRandomLoveNote()" class="px-6 py-3 rounded-full bg-white/80 hover:bg-white text-blush-600 font-semibold text-sm shadow-md border border-blush-200 hover:scale-105 active:scale-95 transition-all duration-300 inline-flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-blush-500"></i> Tap For Extra Love Note 💌
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- THE GRAND PROPOSAL CARD SECTION -->
+        <!-- ========================================== -->
+        <section id="proposal-card-section" class="my-16 scroll-mt-10">
+            <div id="proposal-card" class="glass-card rounded-[2.5rem] p-8 md:p-14 text-center relative overflow-hidden shadow-2xl border-2 border-white/90">
+                
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-blush-400/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl"></div>
+
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-blush-100 to-pink-100 flex items-center justify-center shadow-inner border border-blush-200 animate-bounce-subtle">
+                    <span class="text-4xl">💍</span>
+                </div>
+
+                <h2 class="font-playfair text-3xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight max-w-3xl mx-auto">
+                    Will you make me the happiest person and be mine forever, <span class="text-gradient">Nivetha</span>? 💍
+                </h2>
+
+                <p class="text-slate-600 text-base md:text-lg max-w-xl mx-auto font-light mb-10">
+                    Life is a beautiful journey, but it only feels complete with you holding my hand. What do you say? 💕
+                </p>
+
+                <!-- Proposal Buttons Area Container -->
+                <div id="buttons-container" class="relative min-h-[120px] max-w-md mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 p-4">
+                    
+                    <!-- YES BUTTON -->
+                    <button id="yes-btn" onclick="handleYesClick()" class="w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-emerald-400 via-rose-400 to-pink-500 hover:from-emerald-500 hover:to-pink-600 text-white font-bold text-xl shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer border-2 border-white/60 animate-pulse flex items-center justify-center gap-3 z-30">
+                        <i class="fa-solid fa-heart text-2xl"></i>
+                        <span>YES, Forever! 💖</span>
+                    </button>
+
+                    <!-- RUNAWAY "NO" BUTTON -->
+                    <button id="no-btn" class="px-8 py-4 rounded-full bg-slate-200/90 hover:bg-slate-300 text-slate-700 font-semibold text-lg shadow-md border border-slate-300/80 cursor-pointer select-none">
+                        No 🙈
+                    </button>
+                </div>
+
+                <!-- Toast Area Container for Runaway Messages -->
+                <div id="toast-container" class="relative h-8 mt-4"></div>
+
+                <!-- ========================================== -->
+                <!-- HEARTFELT LOVE LETTER (REVEALED ON YES) -->
+                <!-- ========================================== -->
+                <div id="love-letter" class="hidden mt-8 pt-8 border-t border-blush-200/60 text-left transform transition-all duration-700">
+                    <div class="bg-gradient-to-b from-white/90 to-blush-50/90 p-8 md:p-12 rounded-3xl border border-blush-200 shadow-xl relative overflow-hidden">
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-dancing text-3xl font-bold text-blush-600">Dearest Nivetha,</span>
+                            <span class="text-3xl animate-bounce">💌</span>
+                        </div>
+
+                        <!-- Real Photo Embedded in Love Letter -->
+                        <div class="w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-6 shadow-md border-2 border-white">
+                            <img src="./images/kavin_nivi_closeup.jpg" alt="Life's Good With You" class="w-full h-full object-cover object-center">
+                        </div>
+
+                        <div class="space-y-4 text-slate-700 text-base md:text-lg leading-relaxed font-light">
+                            <p>
+                                Thank you for giving me the most priceless gift — your heart and your "YES!".
+                            </p>
+                            <p>
+                                From the moment our paths crossed, you brought warmth, meaning, and genuine happiness into my days. With you, every ordinary moment turns into a cherished memory.
+                            </p>
+                            <p>
+                                I promise to stand by you through every thunderstorm, to cheer for your dreams, to hold your hand through life's adventures, and to love you more with each passing sunrise.
+                            </p>
+                            <p class="font-semibold text-slate-800">
+                                You are my dream come true, my best friend, and my forever.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-blush-200/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-widest font-semibold">With All My Heart & Soul,</p>
+                                <p class="font-dancing text-2xl font-bold text-blush-600 mt-1">Yours Forever & Always, Kavin ❤️</p>
+                            </div>
+                            <button onclick="retriggerConfetti()" class="px-6 py-3 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-semibold text-sm shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-sparkles"></i> Celebrate Again! 🎉
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER SIGNATURE -->
+        <footer class="text-center py-8 text-slate-500 text-sm font-light">
+            <p class="flex items-center justify-center gap-2">
+                Crafted with endless love by <span class="font-bold text-slate-700">Kavin</span> for <span class="font-bold text-blush-600">Nivetha</span> 
+                <i class="fa-solid fa-heart text-blush-500 animate-pulse"></i>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. AMBIENT FLOATING HEARTS GENERATOR ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heart-particles');
+            const heartSymbols = ['♥', '💖', '🌸', '✨', '💕', '🌹'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // --- 2. REVEAL MAIN CONTENT FROM TEASER ---
+        function revealMainContent() {
+            playChimeSound();
+            const teaser = document.getElementById('teaser-screen');
+            const main = document.getElementById('main-experience');
+
+            teaser.style.opacity = '0';
+            teaser.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                teaser.classList.add('hidden');
+                main.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    main.classList.remove('opacity-0');
+                    main.classList.add('opacity-100');
+                }, 50);
+
+                if (!audioPlaying) {
+                    toggleAudio();
+                }
+            }, 500);
+        }
+
+        // --- 3. WEB AUDIO API SYNTHESIZER ---
+        let audioCtx = null;
+        let audioPlaying = false;
+        let musicInterval = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playNote(freq, duration, type = 'sine', volume = 0.15) {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log('Audio note error:', e);
+            }
+        }
+
+        const notes = [
+            261.63, 329.63, 392.00, 523.25,
+            220.00, 261.63, 329.63, 440.00,
+            174.61, 220.00, 261.63, 349.23,
+            196.00, 246.94, 293.66, 392.00
+        ];
+        let noteIndex = 0;
+
+        function toggleAudio() {
+            initAudioContext();
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const icon = document.getElementById('audio-icon');
+            const text = document.getElementById('audio-text');
+            const btn = document.getElementById('audio-toggle');
+
+            if (!audioPlaying) {
+                audioPlaying = true;
+                icon.className = 'fa-solid fa-music text-blush-500 animate-spin';
+                text.innerText = 'Music Playing ♪';
+                btn.classList.add('border-blush-300', 'bg-blush-50');
+
+                musicInterval = setInterval(() => {
+                    if (audioPlaying) {
+                        playNote(notes[noteIndex], 1.2, 'sine', 0.08);
+                        noteIndex = (noteIndex + 1) % notes.length;
+                    }
+                }, 400);
+
+            } else {
+                audioPlaying = false;
+                clearInterval(musicInterval);
+                icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+                text.innerText = 'Music Off';
+                btn.classList.remove('border-blush-300', 'bg-blush-50');
+            }
+        }
+
+        function playChimeSound() {
+            initAudioContext();
+            if (audioCtx && audioCtx.state === 'running') {
+                playNote(523.25, 0.4, 'sine', 0.2);
+                setTimeout(() => playNote(659.25, 0.4, 'sine', 0.2), 100);
+                setTimeout(() => playNote(783.99, 0.6, 'sine', 0.2), 200);
+            }
+        }
+
+        function playCelebrationFanfare() {
+            initAudioContext();
+            if (audioCtx && audioCtx.state === 'running') {
+                const fanfare = [523.25, 659.25, 783.99, 1046.50];
+                fanfare.forEach((f, index) => {
+                    setTimeout(() => playNote(f, 0.8, 'triangle', 0.25), index * 150);
+                });
+            }
+        }
+
+        // --- 4. LIGHTBOX IMAGE MODAL ---
+        function openImageModal(imgSrc, title, desc) {
+            playChimeSound();
+            const modal = document.getElementById('image-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            const modalContent = document.getElementById('modal-content');
+
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- 5. RANDOM LOVE NOTE GENERATOR ---
+        const loveNotes = [
+            "Nivetha, your gentle smile can turn any cloudy day into sunshine. ☀️",
+            "Every single song I listen to reminds me of you. 🎵",
+            "I love the way your eyes sparkle when you get excited about something! ✨",
+            "If I had a flower for every time I thought of you, I'd walk in my garden forever. 🌸",
+            "You make my world a softer, sweeter, and far more beautiful place. 💖",
+            "My favorite place in the entire world is right next to you. 💕"
+        ];
+
+        function showRandomLoveNote() {
+            playChimeSound();
+            const randomNote = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+            showToast(randomNote, 'bg-blush-500 text-white');
+        }
+
+        function showToast(message, customBg = 'bg-slate-800 text-white') {
+            const container = document.getElementById('toast-container');
+            container.innerHTML = '';
+
+            const toast = document.createElement('div');
+            toast.className = `toast-popup absolute left-1/2 -translate-x-1/2 bottom-0 px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg whitespace-nowrap z-50 ${customBg} border border-white/40 flex items-center gap-2`;
+            toast.innerHTML = `<span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // --- 6. RUNAWAY "NO" BUTTON LOGIC ---
+        const noBtn = document.getElementById('no-btn');
+        const container = document.getElementById('buttons-container');
+
+        const runawayMessages = [
+            "Nice try, Nivetha! 😜",
+            "Nope, this button is shy! 🙈",
+            "The universe only permits 'YES'! ✨",
+            "Too slow! Try the glowing green button! 💕",
+            "Oops! Can't click me! 💨",
+            "Look over there -> 'YES' is waiting! 💍",
+            "No is not an option! 💖"
+        ];
+
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxX = Math.min(window.innerWidth - btnRect.width - 40, containerRect.width - btnRect.width);
+            const maxY = 160;
+
+            let randomX = (Math.random() - 0.5) * (maxX > 0 ? maxX : 200);
+            let randomY = (Math.random() - 0.5) * maxY;
+
+            if (Math.abs(randomX) < 40) randomX = randomX < 0 ? -80 : 80;
+            if (Math.abs(randomY) < 30) randomY = randomY < 0 ? -60 : 60;
+
+            noBtn.style.transform = `translate3d(${randomX}px, ${randomY}px, 0)`;
+
+            const randomMsg = runawayMessages[Math.floor(Math.random() * runawayMessages.length)];
+            showToast(randomMsg, 'bg-rose-500 text-white');
+            
+            playChimeSound();
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('mousemove', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('pointerover', moveNoButton);
+
+        // --- 7. YES BUTTON & CONFETTI CELEBRATION ---
+        function handleYesClick() {
+            playCelebrationFanfare();
+            fireConfettiShower();
+
+            const btnContainer = document.getElementById('buttons-container');
+            const letter = document.getElementById('love-letter');
+
+            btnContainer.style.display = 'none';
+
+            letter.classList.remove('hidden');
+            setTimeout(() => {
+                letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 200);
+
+            showToast("Nivetha said YES! 🎉 Best day ever!", 'bg-emerald-500 text-white font-bold text-base');
+        }
+
+        function fireConfettiShower() {
+            if (typeof confetti !== 'function') return;
+
+            const duration = 4 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            confetti({
+                ...defaults,
+                particleCount: 80,
+                scalar: 1.2,
+                shapes: ['heart', 'circle'],
+                colors: ['#DB2777', '#F472B6', '#E11D48', '#FBBF24', '#34D399']
+            });
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#F472B6', '#FB7185', '#FBBF24']
+                });
+                
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#E879F9', '#F43F5E', '#34D399']
+                });
+            }, 250);
+        }
+
+        function retriggerConfetti() {
+            playCelebrationFanfare();
+            fireConfettiShower();
+        }
+    </script>
+</body>
+</html>
